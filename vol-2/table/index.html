@@ -669,98 +669,6 @@ h2.course-label { font-size: inherit; font-weight: 400; }
   .keep { transition: opacity 220ms var(--ease-out); }
   @starting-style { .keep { translate: none; } }
 }
-
-/* Order the wines: only on a guest page built with volumes.json site.order.whatsapp set and every wine priced.
-   The section sits between the kitchen's encore and Tell us your favourites, in the same dress: a dashed
-   rule, the section title, an italic intro, Submit's name field and the primary button. One row per wine:
-   its numeral, name and maker, the bottle price and a stepper of two 44px buttons around the count; on
-   phones the price and the stepper share a second line. Without JS the steppers, total, name and button stay
-   hidden and a plain link to the chat stands in. order.js hides all but the title and the closed line once
-   the form has closed. */
-.order { margin-top: 4.75rem; padding-top: 1.375rem; border-top: 1px dashed var(--rule); }
-.order [hidden] { display: none; }
-.order-intro { margin: 0.375rem 0 0; max-width: 40ch; font-style: italic; font-size: 1.0625rem; color: var(--muted); text-wrap: pretty; }
-.order-closed { margin: 1rem 0 0; max-width: 40ch; font-style: italic; font-size: 1.0625rem; text-wrap: pretty; }
-.order-list { list-style: none; margin: 1rem 0 0; padding: 0; max-width: 40rem; }
-.order-row {
-  display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-  grid-template-areas: "num wine wine" ". price stepper";
-  align-items: center;
-  column-gap: 0.75rem;
-  row-gap: 0.25rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.order-row:first-child { border-top: 1px solid var(--rule); }
-.order-num { grid-area: num; align-self: start; font-family: var(--font-display); font-size: 1rem; color: var(--heading); }
-.order-wine { grid-area: wine; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
-.order-name { font-family: var(--font-display); color: var(--heading); }
-.order-maker { display: block; font-style: italic; font-size: 0.9375rem; color: var(--muted); }
-.order-price { grid-area: price; font-style: italic; font-size: 0.9375rem; color: var(--muted); font-variant-numeric: lining-nums; }
-.stepper { grid-area: stepper; display: none; align-items: center; }
-.js .stepper { display: flex; }
-.step {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.step:disabled { opacity: 0.45; cursor: default; }
-.step:active:not(:disabled) { transform: scale(0.97); }
-.step:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.count { min-width: 2.25rem; text-align: center; font-family: var(--font-display); font-size: 1.125rem; color: var(--heading); font-variant-numeric: lining-nums tabular-nums; }
-.order-form { display: none; }
-.js .order-form:not([hidden]) { display: block; }
-.order-total { margin: 1rem 0 0; font-family: var(--font-sc); font-size: 1.0625rem; letter-spacing: 0.05em; color: var(--heading); font-variant-numeric: lining-nums; }
-/* The minimum-order rule (volumes.json site.order.min_order_hkd): its line under the intro, upright where the
-   intro is italic, as a plain fact; under the list the wines and delivery lines step back to the tint so the
-   total, in the display face, carries the weight; the gap to free delivery in the hint's voice. */
-.order-rule { margin: 0.5rem 0 0; max-width: 40ch; font-size: 0.9375rem; color: var(--muted); font-variant-numeric: lining-nums; text-wrap: pretty; }
-.order[data-min] .order-total, .order-fee { color: var(--muted); }
-.order-fee { margin: 0.125rem 0 0; font-family: var(--font-sc); font-size: 1.0625rem; letter-spacing: 0.05em; font-variant-numeric: lining-nums; }
-.order-sum { margin: 0.375rem 0 0; font-family: var(--font-display); font-size: 1.25rem; color: var(--heading); font-variant-numeric: lining-nums; }
-.order-to-free { margin: 0.25rem 0 0; font-style: italic; font-size: 0.9375rem; color: var(--muted); }
-.order-who { margin-top: 1rem; }
-.order-who .label { display: block; }
-/* Two rows to start (17px text, its padding and border), growing with what is typed so no line scrolls out of sight. */
-.order-address { max-width: 24em; min-height: 4.25rem; field-sizing: content; resize: vertical; }
-.order .btn { margin-top: 1rem; text-decoration: none; }
-.order-send[aria-disabled="true"] { opacity: 0.45; cursor: default; }
-.order-hint, .order-status { margin: 0.625rem 0 0; font-style: italic; font-size: 0.9375rem; color: var(--muted); }
-.order-status:empty { display: none; }
-.order-plain { margin: 1rem 0 0; }
-.js .order-plain { display: none; }
-.order-plain a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
-/* The jump row's word at the top of the guest page, and the price on each wine card, both lead here. */
-.jump .jump-order { padding-inline: 0.375rem; }
-/* The price is a 44px-tall target that takes no more room than the line: the padding is given back by the
-   margin, and its hairline is drawn line-high like the region's beside it. */
-.price {
-  padding: 0.75rem 0 0.75rem 0.75rem;
-  margin-block: -0.75rem;
-  background: linear-gradient(var(--rule), var(--rule)) left center / 1px 1.2em no-repeat;
-  font-style: italic;
-  color: var(--accent);
-  text-decoration: none;
-}
-@media (hover: hover) and (pointer: fine) { .price:hover { text-decoration: underline; } }
-@media (min-width: 560px) {
-  .order-row { grid-template-columns: 2.25rem minmax(0, 1fr) auto auto; grid-template-areas: "num wine price stepper"; column-gap: 1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .step:active:not(:disabled) { transform: none; }
-}
 /* The site's own pages (About Us, Contact Us), on top of tokens, base and
    home.css, whose dateline, mast and footer they share. The nav comes first because, once pages.json
    live is true, this file is also inlined on the home and on every volume page; everything after it is
@@ -890,7 +798,7 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <nav class="lang-switch" aria-label="Language"><span lang="en" aria-current="page">English</span><span class="lang-dot" aria-hidden="true">·</span><a href="zh/" hreflang="zh-Hant-HK" lang="zh-Hant-HK">中文</a></nav>
 <div class="dateline">
 <p><span>Saturday 28 November 2026</span><span>Hong Kong</span></p>
-<nav class="jump" aria-label="Jump to an act"><a href="#course-1">I</a><a href="#course-2">II</a><a href="#course-3">III</a><a href="#course-4">IV</a><a class="jump-order" href="#order">Order</a></nav>
+<nav class="jump" aria-label="Jump to an act"><a href="#course-1">I</a><a href="#course-2">II</a><a href="#course-3">III</a><a href="#course-4">IV</a></nav>
 </div>
 <div class="mast">
 <a class="mast-word" href="../../"><h1><picture><img src="../assets/wordmark.png" width="536" height="423" alt="Tipsy Table"></picture></h1><span class="vh"> home</span></a>
@@ -953,10 +861,8 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <section class="wine-card" id="wine-bretaudeau-clos-des-bouquinardieres-2023" aria-labelledby="name-bretaudeau-clos-des-bouquinardieres-2023">
 <p class="producer">Jérôme Bretaudeau</p>
 <h3 class="wine" id="name-bretaudeau-clos-des-bouquinardieres-2023">Muscadet “Clos des Bouquinardières”</h3>
-<p class="meta"><span class="vintage">2023</span><span class="where">Muscadet, France</span><a class="price" href="#order">HK$500 a bottle</a></p>
+<p class="meta"><span class="vintage">2023</span><span class="where">Muscadet, France</span></p>
 <div class="tell"><p class="label">Tell the table</p><p class="tell-line">“Hillside Muscadet from gabbro-rich soils, certified organic since 2009.”</p></div>
-<p class="story taste"><span class="runin">What to taste for</span> Light and dry, with lemon, a salty edge and a long, stony finish.</p>
-<p class="story taste pairing-reason"><span class="runin">Why this pairing</span> Lean, salty and lemony, it does what a squeeze of lemon does: lifts the fried tofu puffs and keeps the cold abalone tasting of the sea.</p>
 <p class="story"><span class="runin">The place</span> This Muscadet is all Melon de Bourgogne, from hillside parcels near Nantes. Their silty, sandy soils are rich in gabbro, an igneous rock.</p>
 <p class="story"><span class="runin">The maker</span> Jérôme Bretaudeau took over his father’s two hectares in 2001 and now makes wine from eleven grape varieties. He ferments with wild yeasts only and bottles unfined. La Revue du Vin de France named him Winemaker of the Year 2025.</p>
 <div class="sayit"><p class="label">Say it</p><dl><div><dt>Jérôme Bretaudeau</dt><dd>zhay-ROHM bruh-toh-DOH</dd></div><div><dt>Muscadet</dt><dd>mew-skah-DAY</dd></div><div><dt>Clos des Bouquinardières</dt><dd>kloh day boo-kee-nar-DYAIR</dd></div></dl></div>
@@ -982,10 +888,8 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <section class="wine-card" id="wine-cottenceau-les-vignes-longues-2022" aria-labelledby="name-cottenceau-les-vignes-longues-2022">
 <p class="producer">Domaine Cottenceau</p>
 <h3 class="wine" id="name-cottenceau-les-vignes-longues-2022">Montagny 1er Cru “Les Vignes Longues”</h3>
-<p class="meta"><span class="vintage">2022</span><span class="where">Montagny, France</span><a class="price" href="#order">HK$600 a bottle</a></p>
+<p class="meta"><span class="vintage">2022</span><span class="where">Montagny, France</span></p>
 <div class="tell"><p class="label">Tell the table</p><p class="tell-line">“Premier cru Chardonnay from 15-year-old vines, aged 18 to 20 months.”</p></div>
-<p class="story taste"><span class="runin">What to taste for</span> Ripe lemon and white flowers, a touch of toast from the oak, and a firm, clean finish.</p>
-<p class="story taste pairing-reason"><span class="runin">Why this pairing</span> A rounder white for richer food. Its ripe lemon cuts the fried shrimp toast, and its weight stands up to the oysters, ginger and scallion.</p>
 <p class="story"><span class="runin">The place</span> The monks of Cluny favoured the wines of Buxy, today the heart of Montagny. Les Vignes Longues faces east, on clay and limestone.</p>
 <p class="story"><span class="runin">The maker</span> Maxime Cottenceau’s family grew vines in Buxy for generations and sold the grapes. In 2018 he began bottling from 2.8 hectares of their best plots; he now farms close to four hectares. He worked alongside Vincent Dureuil in Rully.</p>
 <div class="sayit"><p class="label">Say it</p><dl><div><dt>Domaine Cottenceau</dt><dd>doh-MEN koh-tahn-SOH</dd></div><div><dt>Montagny</dt><dd>mohn-tah-NYEE</dd></div><div><dt>Les Vignes Longues</dt><dd>lay veen LOHNG</dd></div></dl></div>
@@ -1009,10 +913,8 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <section class="wine-card" id="wine-felettig-clos-du-chapitre-2022" aria-labelledby="name-felettig-clos-du-chapitre-2022">
 <p class="producer">Domaine Gilbert et Christine Felettig</p>
 <h3 class="wine" id="name-felettig-clos-du-chapitre-2022">Fixin 1er Cru “Clos du Chapitre”</h3>
-<p class="meta"><span class="vintage">2022</span><span class="where">Fixin, France</span><a class="price" href="#order">HK$750 a bottle</a></p>
+<p class="meta"><span class="vintage">2022</span><span class="where">Fixin, France</span></p>
 <div class="tell"><p class="label">Tell the table</p><p class="tell-line">“Pinot Noir from the cool northern end of the Côte de Nuits.”</p></div>
-<p class="story taste"><span class="runin">What to taste for</span> Slender and firm, with a mineral edge, bright acidity and fresh fruit.</p>
-<p class="story taste pairing-reason"><span class="runin">Why this pairing</span> Pinot Noir and roast chicken is a classic: fresh fruit against crisp skin. With the sweet and sour pork, the wine’s acidity keeps pace with the sauce.</p>
 <p class="story"><span class="runin">The place</span> Clos du Chapitre faces east above 300 metres, on stony soil with little clay. In 1920 Camille Rodier classed it as a grand cru.</p>
 <p class="story"><span class="runin">The maker</span> In 1965 Henri Felettig began with two hectares of vines and one of blackcurrants; his first own wine came in 1969. His son Gilbert now runs the domaine with his daughter Pauline, from Chambolle-Musigny.</p>
 <div class="sayit"><p class="label">Say it</p><dl><div><dt>Felettig</dt><dd>fell-uh-TEEG</dd></div><div><dt>Fixin</dt><dd>fee-SAN</dd></div><div><dt>Clos du Chapitre</dt><dd>kloh dew shah-PEETR</dd></div></dl></div>
@@ -1036,10 +938,8 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <section class="wine-card" id="wine-rouchier-la-chave-2021" aria-labelledby="name-rouchier-la-chave-2021">
 <p class="producer">Domaine Rouchier</p>
 <h3 class="wine" id="name-rouchier-la-chave-2021">Saint-Joseph “La Chave”</h3>
-<p class="meta"><span class="vintage">2021</span><span class="where">Saint-Joseph, France</span><a class="price" href="#order">HK$580 a bottle</a></p>
+<p class="meta"><span class="vintage">2021</span><span class="where">Saint-Joseph, France</span></p>
 <div class="tell"><p class="label">Tell the table</p><p class="tell-line">“Saint-Joseph Syrah from a hectare of granitic gneiss, planted in 1958.”</p></div>
-<p class="story taste"><span class="runin">What to taste for</span> Dark berries, black pepper and a smoky, savoury edge, with firm but fresh tannin.</p>
-<p class="story taste pairing-reason"><span class="runin">Why this pairing</span> Syrah’s black pepper and smoke meet the black bean and chilli on the razor clams. The beef and crisp garlic want its tannin.</p>
 <p class="story"><span class="runin">The place</span> Saint-Joseph runs about 50 km along the Rhône’s right bank, mostly on granite. Its old name, Vin de Mauves, turns up in Les Misérables.</p>
 <p class="story"><span class="runin">The maker</span> Martine and Christian Rouchier started in 2007 with 1.5 hectares and made 300 bottles that year. Certified organic from the 2013 vintage, they worked the vines with a horse until 2020. Now cover crops and mulch replace tilling.</p>
 <div class="sayit"><p class="label">Say it</p><dl><div><dt>Rouchier</dt><dd>roo-SHYAY</dd></div><div><dt>Saint-Joseph</dt><dd>san zhoh-ZEF</dd></div><div><dt>La Chave</dt><dd>lah SHAHV</dd></div></dl></div>
@@ -1059,41 +959,6 @@ h2.course-label { font-size: inherit; font-weight: 400; }
 <svg class="illo" viewBox="0 0 124 112" role="img" aria-label="Stalks of gai lan in leaf beside a knob of ginger"><g filter="url(#wobble-ink)"><path class="draw" pathLength="1" style="--i:0" d="M38 102c2.4-22 5-43.4 11.4-62M51 102c-.4-24 1.8-46 5-66.4M63 102c-2-20.4-1.6-40.6 3.4-58.6"/><path class="wine-fill pale" d="M49.4 40c-13.6-7-26-3.6-30.4 6.4 10.4 4.4 22.2 2.6 30.4-6.4Z"/><path class="draw" pathLength="1" style="--i:1" d="M49.4 40c-13.6-7-26-3.6-30.4 6.4 10.4 4.4 22.2 2.6 30.4-6.4ZM49.4 40c-9 1.4-17.6 3.2-24 5"/><path class="wine-fill pale" d="M56 36c5.6-12.4 17.6-18.6 30-14.8-2 12.4-14 18.6-30 14.8Z"/><path class="draw" pathLength="1" style="--i:2" d="M56 36c5.6-12.4 17.6-18.6 30-14.8-2 12.4-14 18.6-30 14.8ZM56 36c8.6-5 17-9.4 24.6-12.4"/><path class="draw" pathLength="1" style="--i:3" d="M66.2 44c10.4-4.4 22.2-.4 26.4 9.8-10.4 4.2-22.4.4-26.4-9.8ZM66.2 44c8.4 2 15.4 5 21.4 8.6"/><circle class="draw" pathLength="1" style="--i:4" cx="56.6" cy="31.6" r="2.2"/><circle class="draw" pathLength="1" style="--i:4" cx="60.6" cy="28.4" r="1.8"/><circle class="draw" pathLength="1" style="--i:5" cx="49.6" cy="36.2" r="1.9"/><circle class="draw" pathLength="1" style="--i:5" cx="66.8" cy="40" r="1.8"/><path class="draw" pathLength="1" style="--i:6" d="M76 99.6c-4.4-6.4-.4-12.6 6-12.4 2-6.2 10.4-8.2 14.4-3 6.2-3 12.4 2 10.2 8.2 4.2 4.2 1 10.4-5 10.4-8 2-18.6 1.8-25.6-3.2Z"/><path class="draw" pathLength="1" style="--i:7" d="M88 87.4c1.2 4 .2 8-2 10.4M100.2 89c0 4-1 7.2-3.2 9.4"/></g></svg>
 </div>
 <div class="dishes"><p class="label">On the table</p><ul class="dish-list"><li><span class="dish-zh" lang="zh-Hant-HK">薑汁炒芥蘭苗</span><span class="dish-en">Stir-fried Chinese broccoli (gai lan) with ginger sauce</span></li></ul></div>
-</section>
-
-<section class="order" id="order" aria-labelledby="order-title" data-slug="vol-2" data-number="85266553960" data-open-until="2026-12-13T00:00:00+08:00" data-total="{bottles} · HK${amount}" data-bottle="{n} bottle" data-bottles="{n} bottles" data-sent="WhatsApp has opened with your order. Press send there." data-message="Tipsy Table · Volume II order" data-total-line="Total: {bottles}, HK${amount}" data-name-line="Name: {name}" data-min="1200" data-fee="150" data-delivery="Delivery · HK$150" data-delivery-free="Delivery · free" data-grand-total="Total · HK${total}" data-to-free="HK${amount} more and delivery is free." data-wines-line="Wines: {bottles}, HK${amount}" data-delivery-line="Delivery: HK$150" data-delivery-free-line="Delivery: free" data-grand-total-line="Total: HK${total}" data-address-line="Address: {address}">
-<h2 class="sec-title" id="order-title">Order the wines</h2>
-<p class="order-intro">Liked a bottle? Choose how many and send your order to us on WhatsApp.</p>
-<p class="order-rule">Minimum order HK$1,200. Below that, delivery is HK$150.</p>
-<p class="order-closed" hidden>Orders for this dinner have closed.</p>
-<ul class="order-list">
-<li class="order-row" data-wine="bretaudeau-clos-des-bouquinardieres-2023" data-price="500" data-line="Muscadet “Clos des Bouquinardières” 2023 (Bretaudeau)">
-<span class="order-num">I</span><span class="order-wine"><span class="order-name">Muscadet “Clos des Bouquinardières”</span> <span class="order-maker">Jérôme Bretaudeau</span></span><span class="order-price">HK$500 a bottle</span>
-<span class="stepper" role="group" aria-label="Muscadet “Clos des Bouquinardières”"><button type="button" class="step" data-step="-1" aria-label="One fewer bottle of Muscadet “Clos des Bouquinardières”">−</button><output class="count" aria-live="polite">0</output><button type="button" class="step" data-step="1" aria-label="One more bottle of Muscadet “Clos des Bouquinardières”">+</button></span></li>
-<li class="order-row" data-wine="cottenceau-les-vignes-longues-2022" data-price="600" data-line="Montagny 1er Cru “Les Vignes Longues” 2022 (Cottenceau)">
-<span class="order-num">II</span><span class="order-wine"><span class="order-name">Montagny 1er Cru “Les Vignes Longues”</span> <span class="order-maker">Domaine Cottenceau</span></span><span class="order-price">HK$600 a bottle</span>
-<span class="stepper" role="group" aria-label="Montagny 1er Cru “Les Vignes Longues”"><button type="button" class="step" data-step="-1" aria-label="One fewer bottle of Montagny 1er Cru “Les Vignes Longues”">−</button><output class="count" aria-live="polite">0</output><button type="button" class="step" data-step="1" aria-label="One more bottle of Montagny 1er Cru “Les Vignes Longues”">+</button></span></li>
-<li class="order-row" data-wine="felettig-clos-du-chapitre-2022" data-price="750" data-line="Fixin 1er Cru “Clos du Chapitre” 2022 (Felettig)">
-<span class="order-num">III</span><span class="order-wine"><span class="order-name">Fixin 1er Cru “Clos du Chapitre”</span> <span class="order-maker">Domaine Gilbert et Christine Felettig</span></span><span class="order-price">HK$750 a bottle</span>
-<span class="stepper" role="group" aria-label="Fixin 1er Cru “Clos du Chapitre”"><button type="button" class="step" data-step="-1" aria-label="One fewer bottle of Fixin 1er Cru “Clos du Chapitre”">−</button><output class="count" aria-live="polite">0</output><button type="button" class="step" data-step="1" aria-label="One more bottle of Fixin 1er Cru “Clos du Chapitre”">+</button></span></li>
-<li class="order-row" data-wine="rouchier-la-chave-2021" data-price="580" data-line="Saint-Joseph “La Chave” 2021 (Rouchier)">
-<span class="order-num">IV</span><span class="order-wine"><span class="order-name">Saint-Joseph “La Chave”</span> <span class="order-maker">Domaine Rouchier</span></span><span class="order-price">HK$580 a bottle</span>
-<span class="stepper" role="group" aria-label="Saint-Joseph “La Chave”"><button type="button" class="step" data-step="-1" aria-label="One fewer bottle of Saint-Joseph “La Chave”">−</button><output class="count" aria-live="polite">0</output><button type="button" class="step" data-step="1" aria-label="One more bottle of Saint-Joseph “La Chave”">+</button></span></li>
-</ul>
-<div class="order-form">
-<p class="order-total" aria-live="polite"></p>
-<p class="order-fee" hidden></p>
-<p class="order-sum" aria-live="polite" hidden></p>
-<p class="order-to-free" hidden></p>
-<div class="order-who"><label class="label" for="order-name">Put your name</label>
-<input class="submit-field" id="order-name" type="text" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="40" enterkeyhint="done"></div>
-<div class="order-who"><label class="label" for="order-address">Delivery address</label>
-<textarea class="submit-field order-address" id="order-address" rows="2" autocomplete="street-address" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="200"></textarea></div>
-<a class="btn btn-primary order-send" target="_blank" rel="noopener" aria-disabled="true" aria-describedby="order-hint">Send on WhatsApp</a>
-<p class="order-hint" id="order-hint">Choose at least one bottle.</p>
-<p class="order-status" aria-live="polite"></p>
-</div>
-<p class="order-plain"><a href="https://wa.me/85266553960" rel="noopener">Order on WhatsApp</a></p>
 </section>
 
 <section class="submit" aria-labelledby="submit-title" data-rest="https://thzzhsxhhaowbdrnzner.supabase.co/rest/v1/" data-table="submissions" data-apikey="sb_publishable_zaWip2hzsUTEy_XzsSUOlg_AVVOYZWP" data-slug="vol-2" data-open-from="2026-11-27T00:00:00+08:00" data-open-until="2026-12-01T00:00:00+08:00" data-empty="Pick a pairing or write a note first." data-busy="Sending…" data-done="Received, thank you. Submit again any time to update." data-failed="Couldn’t send. Check your connection and try again." data-limit="That’s enough from this phone for today." data-last="Last sent {time}.">
@@ -1637,184 +1502,6 @@ h2.course-label { font-size: inherit; font-weight: 400; }
   showLast(sent);
   if (sent) offerPdf();
   refresh();
-})();
-
-// Order the wines (only on a guest page built with volumes.json site.order.whatsapp set and every wine
-// priced): a count from 0 to 24 per wine, the total, the guest's name and one button. The button is a real
-// link, https://wa.me/<number>?text=<the order>, rebuilt on every change, so WhatsApp opens addressed to the
-// owner with the order typed and nothing can block it; with no bottle chosen it has no href and the hint
-// shows. Nothing is sent from here and nothing typed is written into the page as HTML (text only). Kept on
-// the phone, every access guarded for private mode: the counts (per volume) and the first name, which is
-// Submit's (the same key, and the two fields follow each other while both are on the page). Open until the
-// block's data-open-until (exclusive, an ISO instant with the +08:00 offset), checked on load against the
-// phone's clock; after it, only the title and the closed line show, and no link in the section leads anywhere.
-// With the minimum-order rule (data-min and data-fee, from volumes.json site.order): delivery is charged on
-// wines below the minimum and free from it, the delivery and total lines show once a bottle is chosen, and
-// a delivery address, asked but not required, is kept on the phone site-wide like the name and leaves it
-// only inside the WhatsApp link.
-(() => {
-  const block = document.querySelector('.order');
-  if (!block) return;
-  const d = block.dataset;
-  const KEYS = { name: 'tipsytable:name', address: 'tipsytable:address', counts: `tipsytable:${d.slug}:order` };
-  const MAX = 24;
-
-  if (Date.now() >= Date.parse(d.openUntil)) {
-    [...block.children].forEach((el) => { el.hidden = !el.matches('.sec-title, .order-closed'); });
-    block.querySelectorAll('a[href]').forEach((a) => a.removeAttribute('href'));
-    return;
-  }
-
-  const read = (key) => {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  };
-  // An empty value removes the key. Where storage is blocked or full, the value still counts for this visit.
-  const write = (key, value) => {
-    try {
-      if (value) localStorage.setItem(key, value);
-      else localStorage.removeItem(key);
-    } catch {
-      // Not kept: nothing else to do.
-    }
-  };
-  const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
-  // Fills {placeholders}; a function replacement, so a "$" in a name is taken as written.
-  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (all, key) => (key in values ? String(values[key]) : all));
-  const money = (n) => n.toLocaleString('en-GB');
-  const bottles = (n) => fill(n === 1 ? d.bottle : d.bottles, { n });
-
-  const rows = [...block.querySelectorAll('.order-row')];
-  const send = block.querySelector('.order-send');
-  const hint = block.querySelector('.order-hint');
-  const total = block.querySelector('.order-total');
-  const status = block.querySelector('.order-status');
-  const name = block.querySelector('#order-name');
-  const twin = document.querySelector('#submit-name');
-  const rule = 'min' in d;
-  const feeLine = block.querySelector('.order-fee');
-  const sumLine = block.querySelector('.order-sum');
-  const toFree = block.querySelector('.order-to-free');
-  const address = block.querySelector('#order-address');
-
-  let counts = {};
-  try {
-    const kept = JSON.parse(read(KEYS.counts) || '{}');
-    if (kept && typeof kept === 'object') counts = kept;
-  } catch {
-    counts = {};
-  }
-  const countOf = (id) => Math.min(MAX, Math.max(0, Number.parseInt(counts[id], 10) || 0));
-
-  const update = () => {
-    let n = 0;
-    let sum = 0;
-    const lines = [];
-    rows.forEach((row) => {
-      const c = countOf(row.dataset.wine);
-      const price = Number(row.dataset.price);
-      setText(row.querySelector('.count'), String(c));
-      row.querySelector('[data-step="-1"]').disabled = c === 0;
-      row.querySelector('[data-step="1"]').disabled = c === MAX;
-      if (c) {
-        n += c;
-        sum += c * price;
-        lines.push(`${c} × ${row.dataset.line}, HK$${money(c * price)}`);
-      }
-    });
-    const amounts = { bottles: bottles(n), amount: money(sum) };
-    setText(total, fill(d.total, amounts));
-    let sums = [fill(d.totalLine, amounts)];
-    if (rule) {
-      const min = Number(d.min);
-      const charge = sum < min ? Number(d.fee) : 0;
-      const grand = { total: money(sum + charge) };
-      feeLine.hidden = !n;
-      sumLine.hidden = !n;
-      toFree.hidden = !n || !charge;
-      setText(feeLine, charge ? d.delivery : d.deliveryFree);
-      setText(sumLine, fill(d.grandTotal, grand));
-      setText(toFree, fill(d.toFree, { amount: money(min - sum) }));
-      sums = [fill(d.winesLine, amounts), charge ? d.deliveryLine : d.deliveryFreeLine, fill(d.grandTotalLine, grand)];
-    }
-    const who = name.value.trim();
-    // The address on one line of the message: each line break inside it becomes ", ".
-    const where = address ? address.value.trim().split(/\s*\n\s*/).join(', ') : '';
-    const message = [d.message, ...lines, ...sums, ...(who ? [fill(d.nameLine, { name: who })] : []), ...(where ? [fill(d.addressLine, { address: where })] : [])].join('\n');
-    // A message that cannot be encoded (a stored name holding a lone surrogate) leaves the button inert, as
-    // at zero bottles, never holding an earlier order.
-    let href = null;
-    if (n) {
-      try {
-        href = `https://wa.me/${d.number}?text=${encodeURIComponent(message)}`;
-      } catch {
-        href = null;
-      }
-    }
-    if (href) {
-      send.href = href;
-      send.removeAttribute('aria-disabled');
-    } else {
-      send.removeAttribute('href');
-      send.setAttribute('aria-disabled', 'true');
-    }
-    hint.hidden = Boolean(href);
-  };
-
-  const keepCounts = () => {
-    const kept = Object.fromEntries(rows.map((row) => [row.dataset.wine, countOf(row.dataset.wine)]).filter(([, c]) => c));
-    write(KEYS.counts, Object.keys(kept).length ? JSON.stringify(kept) : '');
-  };
-
-  block.addEventListener('click', (event) => {
-    const step = event.target.closest('.step');
-    if (!step || step.disabled) return;
-    const id = step.closest('.order-row').dataset.wine;
-    counts[id] = Math.min(MAX, Math.max(0, countOf(id) + Number(step.dataset.step)));
-    setText(status, '');
-    update();
-    keepCounts();
-  });
-
-  // The name: Submit's, kept site-wide; typing in either field updates the other.
-  name.value = read(KEYS.name) || (twin ? twin.value : '');
-  name.addEventListener('input', () => {
-    write(KEYS.name, name.value.trim());
-    if (twin && twin.value !== name.value) twin.value = name.value;
-    update();
-  });
-  if (twin) {
-    twin.addEventListener('input', () => {
-      if (name.value !== twin.value) name.value = twin.value;
-      update();
-    });
-  }
-  name.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') name.blur();
-  });
-
-  // The address: one site-wide key, so the English and Chinese pages share it.
-  if (address) {
-    address.value = read(KEYS.address) || '';
-    address.addEventListener('input', () => {
-      write(KEYS.address, address.value.trim());
-      update();
-    });
-  }
-
-  send.addEventListener('click', (event) => {
-    if (!send.hasAttribute('href')) {
-      event.preventDefault();
-      return;
-    }
-    keepCounts();
-    setText(status, d.sent);
-  });
-
-  update();
 })();
 </script>
 </body>
